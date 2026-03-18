@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Foodonation — Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h1>Foodonation</h1>
+
+    <nav>
+        {% if session.get('user_id') %}
+
+            {% if session.get('role') == 'donor' %}
+                <a href="{{ url_for('donor_dashboard') }}">Dashboard</a>
+
+            {% elif session.get('role') == 'ngo' %}
+                <a href="{{ url_for('ngo_dashboard') }}">Dashboard</a>
+
+            {% elif session.get('role') == 'volunteer' %}
+                <a href="{{ url_for('volunteer_dashboard') }}">Dashboard</a>
+
+            {% elif session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            {% endif %}
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="/volunteer/register">Volunteer</a>
+        {% endif %}
+    </nav>
+</header>
+
+
+<main class="container">
+
+    <!-- HERO SECTION -->
+    <section style="text-align:center;padding:60px 0">
+        <h2 style="font-size:2rem;margin-bottom:10px;">
+            Share Surplus Food. Feed Those in Need.
+        </h2>
+
+        <p style="color:var(--muted);max-width:720px;margin:12px auto;">
+            Foodonation connects donors, NGOs and volunteers to reduce food waste
+            and support communities. Post donations, claim pickups, and ensure
+            surplus food reaches the people who need it most.
+        </p>
+
+        <div style="margin-top:24px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+
+            {% if session.get('user_id') %}
+                <a class="btn claim-btn"
+                   href="/{{ session.get('role') }}_dashboard">
+                    Go to Dashboard
+                </a>
+            {% else %}
+                <a class="btn claim-btn" href="{{ url_for('login') }}">
+                    Login to Donate
+                </a>
+
+                <a class="btn claim-btn" href="/volunteer/register">
+                    Become a Volunteer
+                </a>
+            {% endif %}
+
+        </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section style="margin-top:40px">
+        <h3 style="text-align:center;margin-bottom:20px;">How It Works</h3>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+
+            <div class="card">
+                <strong>1. Donors Post</strong>
+                <p style="color:var(--muted);margin-top:8px;">
+                    Restaurants, homes and businesses post surplus food with pickup details.
+                </p>
+            </div>
+
+            <div class="card">
+                <strong>2. Volunteers Claim</strong>
+                <p style="color:var(--muted);margin-top:8px;">
+                    Registered volunteers claim available pickups and collect donations.
+                </p>
+            </div>
+
+            <div class="card">
+                <strong>3. NGOs Receive</strong>
+                <p style="color:var(--muted);margin-top:8px;">
+                    Food is delivered to NGOs for distribution to those in need.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    {% if not session.get('user_id') %}
+    <section style="margin-top:50px;text-align:center;">
+        <h3>Ready to Make a Difference?</h3>
+        <p style="color:var(--muted);margin-bottom:18px;">
+            Join Foodonation today and help reduce food waste in your community.
+        </p>
+
+        <a class="btn claim-btn" href="{{ url_for('login') }}">
+            Get Started
+        </a>
+    </section>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<!-- ================= ANALYTICS ================= -->
+<h2>Analytics</h2>
+<p>Total Users: {{ total_users }}</p>
+<p>Total Donations: {{ total_donations }}</p>
+
+<!-- ================= USERS ================= -->
+<h2>Users</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+</tr>
+
+{% for user in users %}
+<tr>
+    <td>{{ user.id }}</td>
+    <td>{{ user.name }}</td>
+    <td>{{ user.email }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- ================= DONATIONS ================= -->
+<h2>Donations</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Food</th>
+    <th>Quantity</th>
+    <th>Location</th>
+</tr>
+
+{% for d in donations %}
+<tr>
+    <td>{{ d.id }}</td>
+    <td>{{ d.food_type }}</td>
+    <td>{{ d.quantity }}</td>
+<td>{{ d.address }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- ================= MAP ================= -->
+<h2>Map</h2>
+
+<div id="map" style="height: 400px; width: 100%;"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- Your JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

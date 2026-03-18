@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NGO Register — Foodonation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Foodonation</div>
+    <div class="nav-links">
+        {% if session.get('user_id') %}
+            <a href="/{{ session.get('role') }}_dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<header class="topbar">
+    <h1>Register Your NGO</h1>
+</header>
+
+<main class="container">
+
+    <h2>Create NGO Account</h2>
+
+    <form class="card"
+          action="/ngo/register"
+          method="post"
+          style="max-width:600px;">
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+
+            <label style="flex:1 1 100%">
+                NGO Name
+                <input type="text" name="ngo_name" required />
+            </label>
+
+            <label style="flex:1">
+                Contact Email
+                <input type="email" name="email" required />
+            </label>
+
+            <label style="flex:1">
+                Phone
+                <input type="text" name="phone" />
+            </label>
+
+            <label style="flex:1 1 60%">
+                Address
+                <input type="text" name="address" />
+            </label>
+
+            <label style="flex:1 1 40%">
+                City
+                <input type="text" name="city" />
+            </label>
+
+            <label style="flex:1 1 100%">
+                Short Description
+                <textarea name="description" rows="4"></textarea>
+            </label>
+
+            <label style="flex:1 1 100%">
+                Password
+                <input type="password" name="password" required />
+            </label>
+
+        </div>
+
+        <div style="margin-top:15px">
+            <button class="btn claim-btn" type="submit">
+                Create Account
+            </button>
+        </div>
+
+        <p style="margin-top:10px;">
+            Already registered?
+            <a href="/login">Login here</a>
+        </p>
+
+    </form>
+
+</main>
+
+</body>
+</html>

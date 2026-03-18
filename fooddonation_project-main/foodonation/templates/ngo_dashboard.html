@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NGO Dashboard — Foodonation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">Foodonation</div>
+
+    <div class="nav-links">
+        {% if session.get('user_id') %}
+            <a href="/{{ session.get('role') }}/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- ================= FLASH MESSAGES ================= -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ================= HEADER ================= -->
+<header class="topbar">
+    <h1>NGO Dashboard</h1>
+    <div class="user-name">
+        Hello, <strong>{{ session.get('name', 'NGO') }}</strong>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ================= STATS ================= -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-value">{{ posts|length }}</div>
+            <div class="stat-label">Total Posts</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value">
+                {{ posts|selectattr("status","equalto","Active")|list|length }}
+            </div>
+            <div class="stat-label">Active</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value">
+                {{ posts|selectattr("status","equalto","Picked Up")|list|length }}
+            </div>
+            <div class="stat-label">Picked Up</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value">
+                {{ posts|selectattr("status","equalto","Distributed")|list|length }}
+            </div>
+            <div class="stat-label">Distributed</div>
+        </div>
+    </section>
+
+    <!-- ================= YOUR POSTINGS ================= -->
+    <section class="section">
+        <h2>Your Postings</h2>
+
+        <div class="assignments-list">
+            {% for post in posts %}
+                <div class="card">
+                    <h3>{{ post.title }}</h3>
+                    <p>{{ post.details }}</p>
+                    <p><strong>Pickup:</strong> {{ post.pickup_time }}</p>
+                    <p><strong>Status:</strong> {{ post.status }}</p>
+                </div>
+            {% else %}
+                <div class="card">
+                    <p>No posts yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ================= POST DONATION ================= -->
+    <section class="section">
+        <h2>Post a Donation</h2>
+
+        <form class="card form-card" action="/ngo/post" method="post">
+            
+            <label>
+                Title
+                <input type="text" name="title" required>
+            </label>
+
+            <label>
+                Quantity / Notes
+                <input type="text" name="details">
+            </label>
+
+            <label>
+                Pickup Time
+                <input type="datetime-local" name="pickup_time">
+            </label>
+
+            <label>
+                Address
+                <input type="text" name="address">
+            </label>
+
+            <button class="btn claim-btn" type="submit">
+                Post Donation
+            </button>
+
+        </form>
+    </section>
+
+</main>
+
+</body>
+</html>

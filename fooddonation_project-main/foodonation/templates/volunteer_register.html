@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Volunteer Register — Foodonation</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+    .register-container{max-width:780px;margin:32px auto;padding:22px;border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    h1{margin:0 0 8px;font-size:1.5rem}
+    .lead{color:#555;margin-bottom:12px}
+    form .row{display:flex;gap:12px}
+    form .col{flex:1}
+    label{display:block;margin:8px 0 6px;font-weight:600}
+    input,select,textarea{width:100%;padding:10px;border:1px solid #dcdcdc;border-radius:6px}
+    .checkbox-grid{display:flex;gap:12px;flex-wrap:wrap}
+    .actions{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .btn{background:#2b78f6;color:#fff;padding:10px 16px;border:none;border-radius:6px;cursor:pointer}
+    .btn.secondary{background:#6c757d}
+    .error{color:#c72;font-size:.9rem;margin-top:6px}
+    @media(max-width:640px){form .row{flex-direction:column}}
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Foodonation</div>
+  <div class="nav-links">
+    {% if session.get('user_id') %}
+      <a href="/{{ session.get('role') }}_dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/login">Login</a>
+    {% endif %}
+  </div>
+</nav>
+
+
+<main class="register-container">
+
+  <h1>Volunteer — Food Donation</h1>
+  <p class="lead">
+    Sign up to help collect, sort, prepare, or distribute donated food.
+  </p>
+
+  <form method="POST" action="/volunteer/register">
+
+    <div class="row">
+      <div class="col">
+        <label>Full Name</label>
+        <input name="name" type="text" required>
+      </div>
+
+      <div class="col">
+        <label>Phone</label>
+        <input name="phone" type="text" required>
+      </div>
+    </div>
+
+    <label>Email</label>
+    <input name="email" type="email" required>
+
+    <div class="row">
+      <div class="col">
+        <label>Password</label>
+        <input name="password" type="password" minlength="6" required>
+      </div>
+
+      <div class="col">
+        <label>Confirm Password</label>
+        <input name="confirm_password" type="password" minlength="6" required>
+      </div>
+    </div>
+
+    <label>Availability</label>
+    <select name="availability" required>
+      <option value="">Select availability</option>
+      <option>Weekdays (morning)</option>
+      <option>Weekdays (afternoon)</option>
+      <option>Weekdays (evening)</option>
+      <option>Weekends</option>
+      <option>Flexible</option>
+    </select>
+
+    <label>Vehicle</label>
+    <select name="vehicle">
+      <option value="">No vehicle</option>
+      <option>Car</option>
+      <option>Van</option>
+      <option>Motorcycle</option>
+      <option>Bicycle</option>
+    </select>
+
+    <div style="margin-top:15px">
+      <button type="submit" class="btn">Register as Volunteer</button>
+      <a href="/" class="btn secondary">Cancel</a>
+    </div>
+
+  </form>
+
+</main>
+
+</body>
+</html>

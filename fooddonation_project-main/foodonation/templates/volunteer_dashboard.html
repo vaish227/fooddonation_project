@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Volunteer Dashboard — Foodonation</title>
+
+    <!-- Flask Static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Foodonation</div>
+
+    <div class="nav-links">
+        {% if session.get('user_id') %}
+            <a href="/volunteer_dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+
+<header class="topbar">
+    <h1>Volunteer Dashboard</h1>
+    <div class="volunteer-name">
+        Hello, <strong>{{ session.get('name', 'Volunteer') }}</strong>
+    </div>
+</header>
+
+
+<main class="container">
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total Assignments</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value" id="stat-available">0</div>
+            <div class="stat-label">Available</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value" id="stat-claimed">0</div>
+            <div class="stat-label">Claimed</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-value" id="stat-completed">0</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    </section>
+
+
+    <!-- ASSIGNMENTS -->
+    <section class="assignments">
+        <h2>Available Pickups</h2>
+        <div id="assignments-list" class="assignments-list"></div>
+    </section>
+
+</main>
+
+
+<!-- TEMPLATE FOR JS RENDERING -->
+<template id="assignment-template">
+    <div class="card assignment-card">
+
+        <div class="card-header">
+            <strong class="donor"></strong>
+            <span class="distance"></span>
+        </div>
+
+        <div class="card-body">
+            <div><strong>Food:</strong> <span class="food-type"></span></div>
+            <div><strong>Quantity:</strong> <span class="quantity"></span></div>
+            <div class="pickup-time"></div>
+            <div class="address"></div>
+            <div class="details"></div>
+            <div><strong>Status:</strong> <span class="status"></span></div>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn claim-btn">Claim</button>
+            <button class="btn complete-btn">Mark Completed</button>
+        </div>
+
+    </div>
+</template>
+
+
+<!-- Flask Static JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
