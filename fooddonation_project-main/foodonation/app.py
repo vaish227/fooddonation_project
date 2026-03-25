@@ -218,8 +218,8 @@ def admin_dashboard():
 def admin_analytics():
     conn = get_db_connection()
 
-total_food = conn.execute("SELECT COUNT(*) FROM donations").fetchone()[0]
-total_ngos = conn.execute("SELECT COUNT(*) FROM ngos").fetchone()[0]
+    total_food = conn.execute("SELECT COUNT(*) FROM donations").fetchone()[0]
+    total_ngos = conn.execute("SELECT COUNT(*) FROM ngos").fetchone()[0]
 
     conn.close()
 
